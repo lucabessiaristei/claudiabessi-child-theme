@@ -1,0 +1,206 @@
+/*
+ Theme Name:   Claudia Bessi
+ Description:  Tema child per claudiabessi basato su Hello Elementor
+ Author:       Luca Bessi Aristei
+ Author URI:   https://lucabessiaristei.it
+ Template:     hello-elementor
+ Version:      1.0.0
+ License:      GNU General Public License v2 or later
+ License URI:  http://www.gnu.org/licenses/gpl-2.0.html
+ Text Domain:  claudiabessi
+*/
+
+// Nunito Sans
+@import url('https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,opsz,wght@0,6..12,200..1000;1,6..12,200..1000&display=swap');
+
+// Palette
+$bc-green: #D0E993;
+$bc-pink: #FE7189;
+$bc-orange: #F54A10;
+
+html, body {
+    box-sizing: border-box;
+    font-family: 'Nunito Sans', sans-serif;
+    overscroll-behavior: none;
+}
+
+#header_main {
+    background-color: $bc-green;
+}
+
+#footer_main {
+    background-color: $bc-pink;
+}
+
+.header-logo-wrapper {
+    height: 100%;
+
+    img {
+        height: 100%;
+        width: auto;
+    }
+}
+
+#header_main,
+#footer_main {
+
+    z-index: 2;
+
+    .header-inner,
+    .footer-inner {
+        padding: 1.2rem 0;
+        height: 4rem;
+    }
+
+    nav {
+        height: 100%;
+
+        .menu-header-menu-container,
+        .menu-footer-menu-container {
+            height: 100%;
+
+            .menu {
+                height: 100%;
+                display: flex;
+                gap: 3rem;
+
+                li {
+                    height: 100%;
+
+                    img {
+                        height: 100%;
+                        width: auto;
+                    }
+                }
+            }
+        }
+    }
+}
+
+.menu-header-menu-container .menu li,
+.menu-footer-menu-container .menu li {
+    position: relative;
+
+    &::after {
+        content: "";
+        position: absolute;
+        height: calc(100% + 0.25rem);
+        width: calc(100% + 0.5rem);
+        left: 50%;
+        z-index: -1;
+        background-color: $bc-pink;
+        pointer-events: none;
+        opacity: 0;
+    }
+
+    &:hover::after,
+    &.current-menu-item::after {
+        opacity: 1;
+    }
+}
+
+.menu-header-menu-container .menu li::after {
+    background-color: $bc-pink;
+}
+
+.menu-footer-menu-container .menu li::after {
+    background-color: $bc-orange;
+}
+
+.menu-header-menu-container .menu li:nth-child(odd)::after,
+.menu-footer-menu-container .menu li:nth-child(even)::after {
+    top: 55%;
+    transform: translateX(-50%) translateY(-50%) rotate(-3deg);
+}
+
+.menu-header-menu-container .menu li:nth-child(even)::after,
+.menu-footer-menu-container .menu li:nth-child(odd)::after {
+    top: 45%;
+    transform: translateX(-50%) translateY(-50%) rotate(2deg);
+}
+
+#footer_main {
+    color: $bc-green;
+}
+
+
+
+// Homepage
+
+#fullpage-slider-wrapper {
+    position: relative;
+    inset: 0;
+    z-index: 1;
+    height: 100dvh;
+    width: 100vw;
+    padding: 4rem 0;
+
+    #fullpage-slider {
+        height: 100%;
+        width: 100%;
+        overflow: hidden;
+
+        #slider-track {
+            display: flex;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.5s ease-in-out;
+        }
+
+        .slider-item {
+            min-width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            flex-shrink: 0;
+        }
+
+        .slider-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: transparent;
+            border: none;
+            padding: 0;
+            cursor: pointer;
+            z-index: 10;
+            width: 5rem;
+            height: fit-content;
+
+            img {
+                width: auto;
+                height: 100%;
+                position: relative;
+            }
+
+            &::after {
+                content: "";
+                position: absolute;
+                height: calc(100% + 0.5rem);
+                width: calc(100% + 0.5rem);
+                left: 50%;
+                z-index: -1;
+                background-color: $bc-pink;
+                pointer-events: none;
+                opacity: 1;
+            }
+
+            // &:hover::after,
+            // &:active::after {
+            //     opacity: 1;
+            // }
+
+            &#next-slide::after {
+                top: 55%;
+                transform: translateX(-50%) translateY(-50%) rotate(-3deg);
+            }
+
+            &#prev-slide::after {
+                top: 45%;
+                transform: translateX(-50%) translateY(-50%) rotate(2deg);
+            }
+
+        }
+    }
+}

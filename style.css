@@ -1,0 +1,18 @@
+/*
+ Theme Name:   Claudia Bessi
+ Description:  Tema child per claudiabessi basato su Hello Elementor
+ Author:       Luca Bessi Aristei
+ Author URI:   https://lucabessiaristei.it
+ Template:     hello-elementor
+ Version:      1.0.0
+ License:      GNU General Public License v2 or later
+ License URI:  http://www.gnu.org/licenses/gpl-2.0.html
+ Text Domain:  claudiabessi
+
+
+Questo file contiene solo il header del tema.
+Tutti gli stili sono in /assets/css/
+*/
+
+/* Importa CSS minificato */
+@import url('assets/css/style.min.css');
